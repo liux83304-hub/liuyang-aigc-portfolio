@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const assetPath = (path: string) => `${basePath}${path}`;
+
 type Work = {
   title: string;
   file: string;
@@ -106,11 +109,11 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a href="#work">查看作品</a>
-            <a href="/resume.pdf" target="_blank" rel="noreferrer">下载简历</a>
+            <a href={assetPath("/resume.pdf")} target="_blank" rel="noreferrer">下载简历</a>
           </div>
         </div>
         <figure className="portrait-card reveal">
-          <img src="/profile.jpg" alt="刘洋寸照" />
+          <img src={assetPath("/profile.jpg")} alt="刘洋寸照" />
           <figcaption>
             <span>湖南 · 本科</span>
             <strong>工程管理 / GPA 3.73</strong>
@@ -184,7 +187,7 @@ export default function Home() {
           <div className="video-grid">
             {videos.map((video) => (
               <article className="video-card" key={video.file}>
-                <video src={`/works/${video.file}`} controls preload="metadata" />
+                <video src={assetPath(`/works/${video.file}`)} controls preload="metadata" />
                 <div>
                   <span>Video</span>
                   <h4>{video.title}</h4>
@@ -201,7 +204,7 @@ export default function Home() {
         <div className="contact-links">
           <a href="tel:13632591147">13632591147</a>
           <a href="mailto:3116730465@qq.com">3116730465@qq.com</a>
-          <a href="/resume.pdf" target="_blank" rel="noreferrer">PDF 简历</a>
+          <a href={assetPath("/resume.pdf")} target="_blank" rel="noreferrer">PDF 简历</a>
         </div>
       </section>
     </main>
@@ -218,7 +221,7 @@ function WorkGroup({ title, description, works, className }: { title: string; de
       <div className={`work-grid ${className}`}>
         {works.map((work) => (
           <article className="work-card" key={work.file} style={{ "--ratio": `${work.width} / ${work.height}` } as React.CSSProperties}>
-            <img src={`/works/${work.file}`} alt={work.title} width={work.width} height={work.height} loading="lazy" />
+            <img src={assetPath(`/works/${work.file}`)} alt={work.title} width={work.width} height={work.height} loading="lazy" />
             <div>
               <span>{work.tag}</span>
               <h4>{work.title}</h4>
