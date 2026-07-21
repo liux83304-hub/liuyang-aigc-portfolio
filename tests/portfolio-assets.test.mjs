@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-const expected = [
+const expectedNewAssets = [
   "25-camera-film-gold.webp",
   "26-camera-meadow.webp",
   "27-camera-sunset.webp",
@@ -14,11 +14,18 @@ const expected = [
   "robot-vacuum-web.mp4",
 ];
 
-test("all new public portfolio media exists and is non-empty", async () => {
-  for (const name of expected) {
-    const url = new URL(`../public/works/${name}`, import.meta.url);
+test("all portfolio media paths are unique and point to non-empty public assets", async () => {
+  const source = await readFile(new URL("../app/portfolio-data.ts", import.meta.url), "utf8");
+  const mediaPaths = [...source.matchAll(/src:\s*"(?<path>\/works\/[^\"]+)"/g)].map(({ groups }) => groups.path);
+  const uniqueMediaPaths = [...new Set(mediaPaths)];
+
+  assert.equal(mediaPaths.length, 35);
+  assert.equal(uniqueMediaPaths.length, 35);
+
+  for (const path of uniqueMediaPaths) {
+    const url = new URL(`../public${path}`, import.meta.url);
     await access(url);
-    assert.ok((await stat(url)).size > 0, `${name} must not be empty`);
+    assert.ok((await stat(url)).size > 0, `${path} must not be empty`);
   }
 });
 
@@ -26,7 +33,7 @@ test("portfolio data declares eight featured projects and every new asset", asyn
   const source = await readFile(new URL("../app/portfolio-data.ts", import.meta.url), "utf8");
 
   assert.equal((source.match(/featuredOrder:\s*\d+/g) ?? []).length, 8);
-  for (const name of expected) {
+  for (const name of expectedNewAssets) {
     assert.match(source, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
   assert.match(source, /category:\s*"ip"/);
