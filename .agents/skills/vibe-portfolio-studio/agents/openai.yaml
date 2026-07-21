@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe 作品集工作室"
+  short_description: "为个人作品集规划并实现高级视觉叙事、响应式布局与流畅网页动效"
+  default_prompt: "使用 $vibe-portfolio-studio 基于现有项目结构迭代我的动态个人作品集网站。"

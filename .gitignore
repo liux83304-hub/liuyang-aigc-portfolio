@@ -45,6 +45,9 @@ next-env.d.ts
 # local package cache
 /.pnpm-store/
 
+# local visual brainstorming sessions
+/.superpowers/
+
 # source materials copied into public/ for the portfolio
 /个人作品/
 /刘洋的简历.docx
