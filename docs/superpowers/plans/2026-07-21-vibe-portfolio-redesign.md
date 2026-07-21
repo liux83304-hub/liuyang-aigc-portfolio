@@ -362,6 +362,7 @@ git commit -m "feat: model complete portfolio archive"
 
 **Files:**
 - Modify: `app/page.tsx`
+- Modify: `app/layout.tsx`
 - Create: `app/components/PortfolioPage.tsx`
 - Create: `app/components/PortfolioNav.tsx`
 - Create: `app/components/PortfolioHero.tsx`
@@ -403,7 +404,9 @@ Run: `node --test tests/rendered-html.test.mjs`
 
 Expected: FAIL，标题或 `AIGC VISUAL DESIGNER` 断言不匹配。
 
-- [ ] **Step 3: 将 page.tsx 缩减为组合入口**
+- [ ] **Step 3: 提前更新页面标题并将 page.tsx 缩减为组合入口**
+
+在 `app/layout.tsx` 将 `metadata.title` 改为 `"刘洋 | AIGC 视觉设计师作品集"`；description 与深色 viewport 保留到 Task 6 更新。
 
 ```tsx
 import { PortfolioPage } from "./components/PortfolioPage";
@@ -452,7 +455,7 @@ Expected: PASS。
 - [ ] **Step 7: 提交静态页面**
 
 ```bash
-git add app/page.tsx app/components tests/rendered-html.test.mjs
+git add app/page.tsx app/layout.tsx app/components tests/rendered-html.test.mjs
 git commit -m "feat: build editorial portfolio structure"
 ```
 
