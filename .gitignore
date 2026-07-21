@@ -47,6 +47,7 @@ next-env.d.ts
 
 # local visual brainstorming sessions
 /.superpowers/
+/.worktrees/
 
 # source materials copied into public/ for the portfolio
 /个人作品/
