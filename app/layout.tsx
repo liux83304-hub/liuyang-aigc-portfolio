@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "刘洋 | AIGC 设计师个人简历与作品集",
+  title: "刘洋 | AIGC 视觉设计师作品集",
   description: "刘洋的 AIGC 设计师个人简历展示网站，包含 AI 漫剧、短视频剪辑、电商海报与产品视觉作品。",
   icons: {
     icon: "/favicon.svg",
