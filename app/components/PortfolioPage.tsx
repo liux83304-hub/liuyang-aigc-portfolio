@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import type { PortfolioProject } from "../portfolio-data";
+import { useRef, useState } from "react";
+import type { PortfolioCategory, PortfolioProject } from "../portfolio-data";
 import { ContactSection } from "./ContactSection";
+import { MediaDialog } from "./MediaDialog";
 import { PortfolioHero } from "./PortfolioHero";
 import { PortfolioNav } from "./PortfolioNav";
 import { ProfileSection } from "./ProfileSection";
@@ -10,23 +11,34 @@ import { SelectedWorks } from "./SelectedWorks";
 import { WorkArchive } from "./WorkArchive";
 
 export function PortfolioPage() {
-  const [previewProject, setPreviewProject] = useState<PortfolioProject | null>(null);
+  const [activeCategory, setActiveCategory] = useState<PortfolioCategory | "all">("all");
+  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  const handleOpen = (project: PortfolioProject, trigger: HTMLButtonElement) => {
-    setPreviewProject(project);
-    void trigger;
+  const openProject = (project: PortfolioProject, trigger: HTMLElement) => {
+    lastTriggerRef.current = trigger;
+    setActiveProject(project);
+  };
+
+  const closeProject = () => {
+    setActiveProject(null);
+    lastTriggerRef.current?.focus();
   };
 
   return (
     <main>
       <PortfolioNav />
       <PortfolioHero />
-      <SelectedWorks onOpen={handleOpen} />
-      <WorkArchive onOpen={handleOpen} />
+      <SelectedWorks onOpen={openProject} />
+      <WorkArchive
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+        onOpen={openProject}
+      />
       <ProfileSection />
       <ContactSection />
-      {previewProject ? (
-        <div data-dialog-placeholder>正在打开：{previewProject.title}</div>
+      {activeProject ? (
+        <MediaDialog project={activeProject} onClose={closeProject} />
       ) : null}
     </main>
   );
