@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, stat } from "node:fs/promises";
+import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 const expected = [
@@ -20,4 +20,15 @@ test("all new public portfolio media exists and is non-empty", async () => {
     await access(url);
     assert.ok((await stat(url)).size > 0, `${name} must not be empty`);
   }
+});
+
+test("portfolio data declares eight featured projects and every new asset", async () => {
+  const source = await readFile(new URL("../app/portfolio-data.ts", import.meta.url), "utf8");
+
+  assert.equal((source.match(/featuredOrder:\s*\d+/g) ?? []).length, 8);
+  for (const name of expected) {
+    assert.match(source, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+  assert.match(source, /category:\s*"ip"/);
+  assert.match(source, /series:\s*\[/);
 });
