@@ -37,6 +37,8 @@ export function SelectedWorks({ onOpen }: SelectedWorksProps) {
                   <video
                     src={assetPath(media.src)}
                     aria-label={media.alt}
+                    width={media.width}
+                    height={media.height}
                     muted
                     playsInline
                     preload="metadata"

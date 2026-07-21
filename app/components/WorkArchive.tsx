@@ -51,6 +51,8 @@ export function WorkArchive({ onOpen }: WorkArchiveProps) {
                   <video
                     src={assetPath(media.src)}
                     aria-label={media.alt}
+                    width={media.width}
+                    height={media.height}
                     muted
                     playsInline
                     preload="none"

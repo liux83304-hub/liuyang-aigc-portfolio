@@ -26,6 +26,13 @@ test("server-renders the AIGC visual designer portfolio", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
+  const videoDimensions = {
+    "/works/第二集-web.mp4": [540, 960],
+    "/works/第三集-web.mp4": [540, 960],
+    "/works/cut-sync-video-web.mp4": [1920, 1080],
+    "/works/robot-vacuum-web.mp4": [1920, 1080],
+  };
+
   assert.match(html, /<title>刘洋 \| AIGC 视觉设计师作品集<\/title>/);
   assert.match(html, /AIGC VISUAL DESIGNER/);
   assert.match(html, /精选作品/);
@@ -33,4 +40,14 @@ test("server-renders the AIGC visual designer portfolio", async () => {
   assert.match(html, /森林守护者公益 IP 形象设计/);
   assert.match(html, /查看简历/);
   assert.doesNotMatch(html, /切换明暗模式|codex-preview|Your site is taking shape/);
+
+  const videoTags = html.match(/<video\b[^>]*>/g) ?? [];
+  assert.ok(videoTags.length > 0);
+  for (const tag of videoTags) {
+    const src = tag.match(/\bsrc="([^"]+)"/)?.[1];
+    assert.ok(src in videoDimensions, `unexpected video source: ${src}`);
+    const [width, height] = videoDimensions[src];
+    assert.match(tag, new RegExp(`\\bwidth="${width}"`));
+    assert.match(tag, new RegExp(`\\bheight="${height}"`));
+  }
 });

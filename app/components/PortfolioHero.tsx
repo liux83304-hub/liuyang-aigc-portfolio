@@ -29,6 +29,8 @@ export function PortfolioHero() {
                 <video
                   src={assetPath(media.src)}
                   aria-label={media.alt}
+                  width={media.width}
+                  height={media.height}
                   muted
                   playsInline
                   preload="metadata"

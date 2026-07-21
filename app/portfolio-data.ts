@@ -230,7 +230,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tag: "AI 漫剧",
     kind: "video",
     featuredOrder: 1,
-    media: [{ src: "/works/第二集-web.mp4", alt: "AI 漫剧视频作品 02" }],
+    media: [{ src: "/works/第二集-web.mp4", width: 540, height: 960, alt: "AI 漫剧视频作品 02" }],
   },
   {
     id: "ai-comic-episode-three",
@@ -238,7 +238,7 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "video",
     tag: "AI 漫剧",
     kind: "video",
-    media: [{ src: "/works/第三集-web.mp4", alt: "AI 漫剧视频作品 03" }],
+    media: [{ src: "/works/第三集-web.mp4", width: 540, height: 960, alt: "AI 漫剧视频作品 03" }],
   },
   {
     id: "camera-scene-series",
@@ -273,7 +273,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tag: "动态剪辑",
     kind: "video",
     featuredOrder: 2,
-    media: [{ src: "/works/cut-sync-video-web.mp4", alt: "卡点视频作品" }],
+    media: [{ src: "/works/cut-sync-video-web.mp4", width: 1920, height: 1080, alt: "卡点视频作品" }],
   },
   {
     id: "robot-vacuum-video",
@@ -282,7 +282,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tag: "产品视频",
     kind: "video",
     featuredOrder: 3,
-    media: [{ src: "/works/robot-vacuum-web.mp4", alt: "扫地机器人产品视频" }],
+    media: [{ src: "/works/robot-vacuum-web.mp4", width: 1920, height: 1080, alt: "扫地机器人产品视频" }],
   },
 ];
 
