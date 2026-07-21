@@ -21,8 +21,10 @@ export function PortfolioPage() {
   };
 
   const closeProject = () => {
+    const trigger = lastTriggerRef.current;
+    lastTriggerRef.current = null;
     setActiveProject(null);
-    lastTriggerRef.current?.focus();
+    trigger?.focus();
   };
 
   return (

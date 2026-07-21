@@ -19,7 +19,10 @@ test("archive filtering and preview focus are controlled by the portfolio page",
   ]);
 
   assert.match(pageSource, /activeCategory/);
-  assert.match(pageSource, /lastTriggerRef\.current\?\.focus\(\)/);
+  assert.match(
+    pageSource,
+    /const trigger = lastTriggerRef\.current;\s*lastTriggerRef\.current = null;\s*setActiveProject\(null\);\s*trigger\?\.focus\(\);/,
+  );
   assert.match(archiveSource, /project\.category === activeCategory/);
   assert.match(archiveSource, /aria-pressed=\{value === activeCategory\}/);
   assert.match(archiveSource, /该分类暂无作品/);
