@@ -133,6 +133,16 @@ test("the default test script gates media, build, and all portfolio tests", asyn
   );
 });
 
+test("layout applies the shared asset base path to favicon metadata", async () => {
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+
+  assert.match(layout, /import \{ assetPath \} from "\.\/asset-path";/);
+  assert.match(
+    layout,
+    /icons:\s*\{\s*icon:\s*assetPath\("\/favicon\.svg"\),\s*shortcut:\s*assetPath\("\/favicon\.svg"\),?\s*\}/s,
+  );
+});
+
 test("portfolio page mounts one controller and declares reveal targets", async () => {
   const [page, hero, selected, archive, profile, contact] = await Promise.all([
     readFile(new URL("../app/components/PortfolioPage.tsx", import.meta.url), "utf8"),
