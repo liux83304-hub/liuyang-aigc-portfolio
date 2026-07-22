@@ -8,6 +8,8 @@
   --muted: #9b9ba0;
   --line: rgba(255, 255, 255, .16);
   --accent: #caff35;
+  --font-geist-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-geist-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --scroll-progress: 0;
   --pointer-x: .5;
   --pointer-y: .5;

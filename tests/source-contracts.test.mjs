@@ -30,9 +30,10 @@ test("archive filtering and preview focus are controlled by the portfolio page",
 });
 
 test("motion controller and CSS provide accessible fallbacks", async () => {
-  const [motion, css] = await Promise.all([
+  const [motion, css, layout] = await Promise.all([
     readFile(new URL("../app/components/MotionController.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
   ]);
   assert.match(motion, /requestAnimationFrame/);
   assert.match(motion, /IntersectionObserver/);
@@ -74,6 +75,16 @@ test("motion controller and CSS provide accessible fallbacks", async () => {
   assert.match(
     css,
     /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.motion-ready \.hero h1\[data-reveal\] span[\s\S]*opacity:\s*1 !important;/,
+  );
+  assert.doesNotMatch(layout, /next\/font\/google|Geist(?:_Mono)?\s*\(/);
+  assert.doesNotMatch(layout, /<body\s+className=/);
+  assert.match(
+    css,
+    /--font-geist-sans:\s*[^;]*(?:Segoe UI|system-ui)[^;]*sans-serif;/,
+  );
+  assert.match(
+    css,
+    /--font-geist-mono:\s*[^;]*(?:Cascadia|Consolas)[^;]*monospace;/,
   );
   assert.doesNotMatch(css, /filter:\s*grayscale/);
 });
