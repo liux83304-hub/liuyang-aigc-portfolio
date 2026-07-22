@@ -41,6 +41,13 @@ test("motion controller and CSS provide accessible fallbacks", async () => {
   assert.match(motion, /classList\.toggle\("has-custom-cursor", canUseCursor\)/);
   assert.match(motion, /record\.removedNodes/);
   assert.match(motion, /observer\.unobserve/);
+  assert.match(motion, /new Set<HTMLElement>\(\)/);
+  assert.match(motion, /tiltedElements\.add\(activeTilt\)/);
+  assert.match(motion, /tiltedElements\.delete\(element\)/);
+  assert.match(motion, /tiltedElements\.forEach/);
+  assert.match(motion, /removeProperty\("--tilt-x"\)/);
+  assert.match(motion, /removeProperty\("--tilt-y"\)/);
+  assert.match(motion, /tiltedElements\.clear\(\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
   assert.match(css, /\.hero-film/);

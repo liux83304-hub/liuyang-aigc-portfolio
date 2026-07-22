@@ -38,6 +38,13 @@ export function MotionController() {
     let pointerY = window.innerHeight / 2;
     let pendingTilt: HTMLElement | null = null;
     let activeTilt: HTMLElement | null = null;
+    const tiltedElements = new Set<HTMLElement>();
+
+    const resetTilt = (element: HTMLElement) => {
+      element.style.removeProperty("--tilt-x");
+      element.style.removeProperty("--tilt-y");
+      tiltedElements.delete(element);
+    };
 
     const updateFrame = () => {
       frame = 0;
@@ -52,8 +59,7 @@ export function MotionController() {
       root.style.setProperty("--pointer-y", `${pointerY}px`);
 
       if (activeTilt !== pendingTilt) {
-        activeTilt?.style.setProperty("--tilt-x", "0deg");
-        activeTilt?.style.setProperty("--tilt-y", "0deg");
+        if (activeTilt) resetTilt(activeTilt);
         activeTilt = pendingTilt;
       }
 
@@ -63,6 +69,7 @@ export function MotionController() {
         const vertical = (pointerY - bounds.top) / Math.max(bounds.height, 1) - 0.5;
         activeTilt.style.setProperty("--tilt-x", `${(horizontal * 5).toFixed(2)}deg`);
         activeTilt.style.setProperty("--tilt-y", `${(vertical * -5).toFixed(2)}deg`);
+        tiltedElements.add(activeTilt);
       }
     };
 
@@ -136,8 +143,13 @@ export function MotionController() {
       observer.disconnect();
       mutationObserver.disconnect();
       if (frame) cancelAnimationFrame(frame);
-      activeTilt?.style.setProperty("--tilt-x", "0deg");
-      activeTilt?.style.setProperty("--tilt-y", "0deg");
+      tiltedElements.forEach((element) => {
+        element.style.removeProperty("--tilt-x");
+        element.style.removeProperty("--tilt-y");
+      });
+      tiltedElements.clear();
+      activeTilt = null;
+      pendingTilt = null;
       root.classList.remove("motion-ready", "has-custom-cursor");
       root.style.removeProperty("--scroll-progress");
       root.style.removeProperty("--pointer-x");
