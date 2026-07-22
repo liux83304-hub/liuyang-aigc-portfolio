@@ -37,10 +37,19 @@ test("motion controller and CSS provide accessible fallbacks", async () => {
   assert.match(motion, /requestAnimationFrame/);
   assert.match(motion, /IntersectionObserver/);
   assert.match(motion, /matchMedia\("\(prefers-reduced-motion: reduce\)"\)/);
+  assert.match(
+    motion,
+    /reducedMotion\.addEventListener\("change", handleReducedMotionChange\)/,
+  );
+  assert.match(
+    motion,
+    /reducedMotion\.removeEventListener\("change", handleReducedMotionChange\)/,
+  );
   assert.match(motion, /navigator\.maxTouchPoints/);
-  assert.match(motion, /classList\.toggle\("has-custom-cursor", canUseCursor\)/);
+  assert.match(motion, /classList\.remove\("motion-ready", "has-custom-cursor"\)/);
+  assert.match(motion, /setShowCursor\(false\)/);
   assert.match(motion, /record\.removedNodes/);
-  assert.match(motion, /observer\.unobserve/);
+  assert.match(motion, /observer\?\.unobserve/);
   assert.match(motion, /new Set<HTMLElement>\(\)/);
   assert.match(motion, /tiltedElements\.add\(activeTilt\)/);
   assert.match(motion, /tiltedElements\.delete\(element\)/);
@@ -48,13 +57,69 @@ test("motion controller and CSS provide accessible fallbacks", async () => {
   assert.match(motion, /removeProperty\("--tilt-x"\)/);
   assert.match(motion, /removeProperty\("--tilt-y"\)/);
   assert.match(motion, /tiltedElements\.clear\(\)/);
+  assert.match(
+    motion,
+    /root\.querySelectorAll<HTMLElement>\(TILT_SELECTOR\)\.forEach\(resetTilt\)/,
+  );
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /@media \(max-width: 640px\)/);
   assert.match(css, /\.hero-film/);
   assert.match(css, /\.portfolio-root\.has-custom-cursor,/);
   assert.match(css, /body:has\(\.media-dialog\[open\]\) \.cursor/);
   assert.match(css, /\.media-dialog,\s*\.media-dialog \*\s*{\s*cursor: auto;/);
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion: reduce\)[\s\S]*cursor:\s*auto !important;/,
+  );
+  assert.match(
+    css,
+    /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.motion-ready \.hero h1\[data-reveal\] span[\s\S]*opacity:\s*1 !important;/,
+  );
   assert.doesNotMatch(css, /filter:\s*grayscale/);
+});
+
+test("motion enhancement keeps content visible without IntersectionObserver", async () => {
+  const motion = await readFile(
+    new URL("../app/components/MotionController.tsx", import.meta.url),
+    "utf8",
+  );
+
+  const capabilityCheck = motion.indexOf(
+    'typeof window.IntersectionObserver === "function"',
+  );
+  const hidingState = motion.indexOf('root.classList.add("motion-ready")');
+
+  assert.ok(capabilityCheck >= 0, "must detect IntersectionObserver support");
+  assert.ok(
+    hidingState > capabilityCheck,
+    "must detect IntersectionObserver before enabling reveal-hiding CSS",
+  );
+  assert.match(motion, /let observer: IntersectionObserver \| null = null/);
+  assert.match(
+    motion,
+    /if \(reducedMotion\.matches \|\| !supportsIntersectionObserver\) \{\s*element\.classList\.add\("is-visible"\);\s*return;/,
+  );
+  assert.match(motion, /observer\?\.disconnect\(\)/);
+});
+
+test("visible selected projects restore responsive tilt transitions", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+
+  assert.match(
+    css,
+    /\.motion-ready \.selected-project(?:\[data-reveal\])?\.is-visible\s*\{[^}]*transition:[^;}]*opacity 680ms[^;}]*transform 220ms/s,
+  );
+});
+
+test("the default test script gates media, build, and all portfolio tests", async () => {
+  const packageJson = JSON.parse(
+    await readFile(new URL("../package.json", import.meta.url), "utf8"),
+  );
+
+  assert.equal(
+    packageJson.scripts.test,
+    "npm run media:check && npm run build && node --test tests/rendered-html.test.mjs tests/portfolio-assets.test.mjs tests/source-contracts.test.mjs",
+  );
 });
 
 test("portfolio page mounts one controller and declares reveal targets", async () => {

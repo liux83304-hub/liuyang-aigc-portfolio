@@ -15,29 +15,16 @@ export function MotionController() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const coarsePointer = window.matchMedia("(pointer: coarse)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const supportsIntersectionObserver =
+      typeof window.IntersectionObserver === "function";
     const isTouchDevice = coarsePointer.matches || navigator.maxTouchPoints > 0;
-    const canUseCursor = finePointer.matches && !isTouchDevice && !reducedMotion.matches;
-    const revealElements = Array.from(
-      root.querySelectorAll<HTMLElement>(REVEAL_SELECTOR),
-    );
-
-    root.classList.toggle("has-custom-cursor", canUseCursor);
-    // The cursor is progressively enhanced after browser capabilities are known.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setShowCursor(canUseCursor);
-
-    if (reducedMotion.matches) {
-      revealElements.forEach((element) => element.classList.add("is-visible"));
-      return;
-    }
-
-    root.classList.add("motion-ready");
 
     let frame = 0;
     let pointerX = window.innerWidth / 2;
     let pointerY = window.innerHeight / 2;
     let pendingTilt: HTMLElement | null = null;
     let activeTilt: HTMLElement | null = null;
+    let observer: IntersectionObserver | null = null;
     const tiltedElements = new Set<HTMLElement>();
 
     const resetTilt = (element: HTMLElement) => {
@@ -46,13 +33,24 @@ export function MotionController() {
       tiltedElements.delete(element);
     };
 
+    const resetAllTilts = () => {
+      tiltedElements.forEach(resetTilt);
+      root.querySelectorAll<HTMLElement>(TILT_SELECTOR).forEach(resetTilt);
+      tiltedElements.clear();
+      activeTilt = null;
+      pendingTilt = null;
+    };
+
     const updateFrame = () => {
       frame = 0;
       const scrollRange = Math.max(
         document.documentElement.scrollHeight - window.innerHeight,
         1,
       );
-      const scrollProgress = Math.min(Math.max(window.scrollY / scrollRange, 0), 1);
+      const scrollProgress = Math.min(
+        Math.max(window.scrollY / scrollRange, 0),
+        1,
+      );
 
       root.style.setProperty("--scroll-progress", scrollProgress.toFixed(4));
       root.style.setProperty("--pointer-x", `${pointerX}px`);
@@ -65,10 +63,18 @@ export function MotionController() {
 
       if (activeTilt) {
         const bounds = activeTilt.getBoundingClientRect();
-        const horizontal = (pointerX - bounds.left) / Math.max(bounds.width, 1) - 0.5;
-        const vertical = (pointerY - bounds.top) / Math.max(bounds.height, 1) - 0.5;
-        activeTilt.style.setProperty("--tilt-x", `${(horizontal * 5).toFixed(2)}deg`);
-        activeTilt.style.setProperty("--tilt-y", `${(vertical * -5).toFixed(2)}deg`);
+        const horizontal =
+          (pointerX - bounds.left) / Math.max(bounds.width, 1) - 0.5;
+        const vertical =
+          (pointerY - bounds.top) / Math.max(bounds.height, 1) - 0.5;
+        activeTilt.style.setProperty(
+          "--tilt-x",
+          `${(horizontal * 5).toFixed(2)}deg`,
+        );
+        activeTilt.style.setProperty(
+          "--tilt-y",
+          `${(vertical * -5).toFixed(2)}deg`,
+        );
         tiltedElements.add(activeTilt);
       }
     };
@@ -91,18 +97,17 @@ export function MotionController() {
       schedule();
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" },
-    );
-
     const observeReveal = (element: HTMLElement) => {
+      if (reducedMotion.matches || !supportsIntersectionObserver) {
+        element.classList.add("is-visible");
+        return;
+      }
+
+      if (!observer) {
+        element.classList.add("is-visible");
+        return;
+      }
+
       if (!element.classList.contains("is-visible")) observer.observe(element);
     };
 
@@ -115,45 +120,99 @@ export function MotionController() {
       node.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach(visit);
     };
 
-    revealElements.forEach(observeReveal);
+    const showAllReveals = () => {
+      root
+        .querySelectorAll<HTMLElement>(REVEAL_SELECTOR)
+        .forEach((element) => element.classList.add("is-visible"));
+    };
+
+    const deactivateMotion = (updateCursor = true) => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      root.removeEventListener("pointermove", handlePointerMove);
+      root.removeEventListener("pointerleave", handlePointerLeave);
+      observer?.disconnect();
+      observer = null;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      resetAllTilts();
+      root.classList.remove("motion-ready", "has-custom-cursor");
+      root.style.removeProperty("--scroll-progress");
+      root.style.removeProperty("--pointer-x");
+      root.style.removeProperty("--pointer-y");
+      if (updateCursor) setShowCursor(false);
+    };
+
+    const activateMotion = () => {
+      deactivateMotion();
+
+      if (reducedMotion.matches) {
+        showAllReveals();
+        return;
+      }
+
+      if (supportsIntersectionObserver) {
+        observer = new window.IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer?.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -10% 0px" },
+        );
+        root.classList.add("motion-ready");
+      } else {
+        showAllReveals();
+      }
+
+      root
+        .querySelectorAll<HTMLElement>(REVEAL_SELECTOR)
+        .forEach(observeReveal);
+
+      const canUseCursor = finePointer.matches && !isTouchDevice;
+      root.classList.toggle("has-custom-cursor", canUseCursor);
+      setShowCursor(canUseCursor);
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      if (canUseCursor) {
+        root.addEventListener("pointermove", handlePointerMove, { passive: true });
+        root.addEventListener("pointerleave", handlePointerLeave);
+      }
+      schedule();
+    };
+
+    const handleReducedMotionChange = () => {
+      if (reducedMotion.matches) {
+        deactivateMotion();
+        showAllReveals();
+        return;
+      }
+
+      activateMotion();
+    };
 
     const mutationObserver = new MutationObserver((records) => {
       records.forEach((record) => {
-        record.addedNodes.forEach((node) => visitRevealNodes(node, observeReveal));
+        record.addedNodes.forEach((node) =>
+          visitRevealNodes(node, observeReveal),
+        );
         record.removedNodes.forEach((node) => {
-          visitRevealNodes(node, (element) => observer.unobserve(element));
+          visitRevealNodes(node, (element) => observer?.unobserve(element));
         });
       });
     });
     mutationObserver.observe(root, { childList: true, subtree: true });
 
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    if (canUseCursor) {
-      root.addEventListener("pointermove", handlePointerMove, { passive: true });
-      root.addEventListener("pointerleave", handlePointerLeave);
-    }
-    schedule();
+    reducedMotion.addEventListener("change", handleReducedMotionChange);
+    activateMotion();
 
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      root.removeEventListener("pointermove", handlePointerMove);
-      root.removeEventListener("pointerleave", handlePointerLeave);
-      observer.disconnect();
+      reducedMotion.removeEventListener("change", handleReducedMotionChange);
       mutationObserver.disconnect();
-      if (frame) cancelAnimationFrame(frame);
-      tiltedElements.forEach((element) => {
-        element.style.removeProperty("--tilt-x");
-        element.style.removeProperty("--tilt-y");
-      });
-      tiltedElements.clear();
-      activeTilt = null;
-      pendingTilt = null;
-      root.classList.remove("motion-ready", "has-custom-cursor");
-      root.style.removeProperty("--scroll-progress");
-      root.style.removeProperty("--pointer-x");
-      root.style.removeProperty("--pointer-y");
+      deactivateMotion(false);
     };
   }, []);
 

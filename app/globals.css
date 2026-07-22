@@ -759,6 +759,10 @@ video {
   transform: translate3d(0, var(--reveal-y), 0) perspective(1100px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
 }
 
+.motion-ready .selected-project.is-visible {
+  transition: opacity 680ms var(--ease-out), transform 220ms ease-out;
+}
+
 .cursor {
   position: fixed;
   z-index: 100;
@@ -1033,6 +1037,11 @@ body:has(.media-dialog[open]) .cursor {
     scroll-behavior: auto;
   }
 
+  .portfolio-root,
+  .portfolio-root * {
+    cursor: auto !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -1041,9 +1050,12 @@ body:has(.media-dialog[open]) .cursor {
     transition-duration: .01ms !important;
   }
 
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
+  [data-reveal],
+  .motion-ready [data-reveal],
+  .motion-ready .hero h1[data-reveal] span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0ms !important;
   }
 
   .hero-film,
