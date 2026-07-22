@@ -9,7 +9,7 @@ type SelectedWorksProps = {
 export function SelectedWorks({ onOpen }: SelectedWorksProps) {
   return (
     <section className="selected-works" id="selected">
-      <header className="section-heading">
+      <header className="section-heading" data-reveal>
         <p>SELECTED WORKS</p>
         <h2>精选作品</h2>
         <p>八个项目，快速了解图像生成、场景、IP 与动态内容能力。</p>
@@ -28,6 +28,7 @@ export function SelectedWorks({ onOpen }: SelectedWorksProps) {
             <button
               className="selected-project"
               type="button"
+              data-reveal
               data-tilt
               key={project.id}
               onClick={(event) => onOpen(project, event.currentTarget)}

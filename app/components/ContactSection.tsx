@@ -2,7 +2,7 @@ import { assetPath } from "../asset-path";
 
 export function ContactSection() {
   return (
-    <section className="contact-section" id="contact">
+    <section className="contact-section" id="contact" data-reveal>
       <p>CONTACT</p>
       <h2>期待加入成熟的内容与设计团队。</h2>
       <p>如果你正在寻找兼顾生成能力、画面判断与执行效率的视觉设计新人，欢迎联系。</p>

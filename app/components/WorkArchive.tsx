@@ -24,7 +24,7 @@ export function WorkArchive({
 
   return (
     <section className="work-archive" id="archive">
-      <header className="section-heading">
+      <header className="section-heading" data-reveal>
         <p>WORK ARCHIVE</p>
         <h2>完整作品库</h2>
         <p>按内容类型浏览全部图像、系列与视频项目。</p>
@@ -56,6 +56,7 @@ export function WorkArchive({
               <button
                 className="archive-project"
                 type="button"
+                data-reveal
                 key={project.id}
                 onClick={(event) => onOpen(project, event.currentTarget)}
               >

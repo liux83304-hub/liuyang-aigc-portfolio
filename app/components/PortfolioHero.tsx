@@ -8,7 +8,7 @@ export function PortfolioHero() {
         <span>AIGC VISUAL DESIGNER</span>
         <span>CHANGSHA · AVAILABLE</span>
       </div>
-      <h1 aria-label="刘洋，AIGC 视觉设计师">
+      <h1 aria-label="刘洋，AIGC 视觉设计师" data-reveal>
         <span>刘洋</span>
         <span>VISUAL</span>
         <span>DESIGNER</span>

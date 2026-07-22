@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { PortfolioCategory, PortfolioProject } from "../portfolio-data";
 import { ContactSection } from "./ContactSection";
 import { MediaDialog } from "./MediaDialog";
+import { MotionController } from "./MotionController";
 import { PortfolioHero } from "./PortfolioHero";
 import { PortfolioNav } from "./PortfolioNav";
 import { ProfileSection } from "./ProfileSection";
@@ -28,7 +29,8 @@ export function PortfolioPage() {
   };
 
   return (
-    <main>
+    <main className="portfolio-root">
+      <MotionController />
       <PortfolioNav />
       <PortfolioHero />
       <SelectedWorks onOpen={openProject} />
