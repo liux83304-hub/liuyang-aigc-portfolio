@@ -14,17 +14,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "刘洋 | AIGC 视觉设计师作品集",
-  description: "刘洋的 AIGC 设计师个人简历展示网站，包含 AI 漫剧、短视频剪辑、电商海报与产品视觉作品。",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-  },
+  description: "刘洋的 AIGC 视觉设计师作品集，展示 AI 图像生成、商业视觉、IP 设计、场景设计、AI 视频与剪辑作品。",
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
+  colorScheme: "dark",
+  themeColor: "#080808",
 };
 
 export default function RootLayout({

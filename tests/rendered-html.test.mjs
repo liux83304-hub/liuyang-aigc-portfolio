@@ -34,6 +34,11 @@ test("server-renders the AIGC visual designer portfolio", async () => {
   };
 
   assert.match(html, /<title>刘洋 \| AIGC 视觉设计师作品集<\/title>/);
+  assert.match(html, /<meta name="description" content="刘洋的 AIGC 视觉设计师作品集/);
+  assert.match(html, /<meta name="color-scheme" content="dark"/);
+  assert.match(html, /href="\/resume\.pdf"/);
+  assert.match(html, /href="tel:13632591147"/);
+  assert.match(html, /href="mailto:3116730465@qq\.com"/);
   assert.match(html, /AIGC VISUAL DESIGNER/);
   assert.match(html, /精选作品/);
   assert.match(html, /完整作品库/);
