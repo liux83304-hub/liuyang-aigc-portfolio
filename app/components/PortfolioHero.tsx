@@ -6,7 +6,7 @@ export function PortfolioHero() {
     <section className="hero" id="top">
       <div className="hero-meta">
         <span>AIGC VISUAL DESIGNER</span>
-        <span>CHANGSHA · AVAILABLE</span>
+        <span>SHENZHEN · AVAILABLE</span>
       </div>
       <h1 aria-label="刘洋，AIGC 视觉设计师" data-reveal>
         <span>刘洋</span>
@@ -14,7 +14,7 @@ export function PortfolioHero() {
         <span>DESIGNER</span>
       </h1>
       <p className="hero-summary">
-        用生成式视觉、商业设计与动态叙事，把创意转化为完整、可观看的内容。
+        用生成式视觉、商业设计与动态叙事，把创意推进到可上线的完整内容。
       </p>
       <a className="primary-action" href="#selected">
         查看作品

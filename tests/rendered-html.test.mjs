@@ -41,6 +41,20 @@ test("server-renders the AIGC visual designer portfolio", async () => {
   assert.match(html, /href="tel:13632591147"/);
   assert.match(html, /href="mailto:3116730465@qq\.com"/);
   assert.match(html, /AIGC VISUAL DESIGNER/);
+  assert.match(html, /SHENZHEN · AVAILABLE/);
+  assert.match(html, /刘洋 · 广东深圳/);
+  assert.match(html, /爸爸的遗产是臭马桶/);
+  assert.match(html, /项目共 50 集/);
+  assert.match(html, /负责其中 5 集/);
+  assert.match(html, /2026\.7\.10/);
+  assert.match(html, /本科毕业/);
+  assert.match(html, /毕业证和学位证/);
+  assert.match(html, /绩点 3\.73/);
+  assert.match(html, /可立即到岗/);
+  assert.doesNotMatch(
+    html,
+    /CHANGSHA · AVAILABLE|本科在读|多岗位执行与服务经验/,
+  );
   assert.match(html, /精选作品/);
   assert.match(html, /完整作品库/);
   assert.match(html, /森林守护者公益 IP 形象设计/);

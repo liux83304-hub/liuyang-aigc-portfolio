@@ -17,28 +17,26 @@ export function ProfileSection() {
             height="640"
             loading="lazy"
           />
-          <figcaption>刘洋 · 湖南长沙</figcaption>
+          <figcaption>刘洋 · 广东深圳</figcaption>
         </figure>
         <div className="profile-timeline">
           <article data-reveal>
-            <span>2026.6 - 至今</span>
-            <h3>巧匠 AI 漫剧创作营学员</h3>
+            <span>2026.7</span>
+            <h3>红果短视频上线 AI 漫剧项目</h3>
             <p>
-              系统学习 AI 漫剧制作流程，训练提示词、风格控制、角色库、场景道具、运镜景别、剪辑与剧本改编。
+              参与《爸爸的遗产是臭马桶》项目共 50 集的制作，负责其中 5 集，覆盖角色、场景、道具、提示词、分镜、图片生成、图生视频、剪辑、字幕与音效。
             </p>
+          </article>
+          <article data-reveal>
+            <span>2026.6 - 2026.7</span>
+            <h3>巧匠 AI 漫剧创作营 · 已结业</h3>
+            <p>系统完成 AI 漫剧制作训练，于 2026.7.10 结业。</p>
           </article>
           <article data-reveal>
             <span>2022.9 - 2026.6</span>
             <h3>湖南财政经济学院 · 工程管理</h3>
             <p>
-              本科在读，绩点 3.73；获得校级三好学生、一等奖学金及 BIM 设计创新大赛三等奖。
-            </p>
-          </article>
-          <article data-reveal>
-            <span>2022 - 2025</span>
-            <h3>多岗位执行与服务经验</h3>
-            <p>
-              具备资料整理、现场沟通、SOP 执行与稳定交付经验，能适应内容生产中的协作节奏。
+              本科毕业，已取得毕业证和学位证，绩点 3.73；获得校级三好学生、一等奖学金及 BIM 设计创新大赛三等奖。
             </p>
           </article>
         </div>
