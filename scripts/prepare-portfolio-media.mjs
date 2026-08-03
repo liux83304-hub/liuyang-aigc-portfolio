@@ -7,6 +7,7 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(root, "个人作品");
+const episodeSourceRoot = path.join(root, "作品");
 const outputRoot = path.join(root, "public", "works");
 const cliCheckOnly = process.argv.includes("--check");
 
@@ -23,6 +24,14 @@ export const images = [
 export const videos = [
   ["卡点视频.mp4", "cut-sync-video-web.mp4"],
   ["扫地机器人.mp4", "robot-vacuum-web.mp4"],
+];
+
+export const episodeVideos = [
+  ["我靠爸爸的臭马桶，发家致富了-第16集.mp4", "toilet-fortune-episode-16-web.mp4"],
+  ["我靠爸爸的臭马桶，发家致富了-第17集.mp4", "toilet-fortune-episode-17-web.mp4"],
+  ["我靠爸爸的臭马桶，发家致富了-第18集.mp4", "toilet-fortune-episode-18-web.mp4"],
+  ["我靠爸爸的臭马桶，发家致富了-第30集.mp4", "toilet-fortune-episode-30-web.mp4"],
+  ["我靠爸爸的臭马桶，发家致富了-第35集.mp4", "toilet-fortune-episode-35-web.mp4"],
 ];
 
 async function requireOutput(fileName) {
@@ -43,7 +52,7 @@ function runFfmpeg(args) {
 export async function prepareMedia({ checkOnly = cliCheckOnly } = {}) {
   await mkdir(outputRoot, { recursive: true });
   if (checkOnly) {
-    for (const [, output] of [...images, ...videos]) await requireOutput(output);
+    for (const [, output] of [...images, ...videos, ...episodeVideos]) await requireOutput(output);
     return;
   }
 
@@ -58,6 +67,16 @@ export async function prepareMedia({ checkOnly = cliCheckOnly } = {}) {
     await runFfmpeg([
       "-y", "-i", path.join(sourceRoot, input),
       "-vf", "scale=1920:-2:force_original_aspect_ratio=decrease",
+      "-c:v", "libx264", "-preset", "medium", "-crf", "28",
+      "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+      path.join(outputRoot, output),
+    ]);
+  }
+
+  for (const [input, output] of episodeVideos) {
+    await runFfmpeg([
+      "-y", "-i", path.join(episodeSourceRoot, input),
+      "-vf", "scale=540:-2:force_original_aspect_ratio=decrease,format=yuv420p",
       "-c:v", "libx264", "-preset", "medium", "-crf", "28",
       "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
       path.join(outputRoot, output),

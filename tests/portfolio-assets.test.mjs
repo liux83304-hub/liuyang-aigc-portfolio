@@ -12,6 +12,11 @@ const expectedNewAssets = [
   "31-iphone-screen-protector.webp",
   "cut-sync-video-web.mp4",
   "robot-vacuum-web.mp4",
+  "toilet-fortune-episode-16-web.mp4",
+  "toilet-fortune-episode-17-web.mp4",
+  "toilet-fortune-episode-18-web.mp4",
+  "toilet-fortune-episode-30-web.mp4",
+  "toilet-fortune-episode-35-web.mp4",
 ];
 
 test("all portfolio media paths are unique and point to non-empty public assets", async () => {
@@ -19,8 +24,8 @@ test("all portfolio media paths are unique and point to non-empty public assets"
   const mediaPaths = [...source.matchAll(/src:\s*"(?<path>\/works\/[^\"]+)"/g)].map(({ groups }) => groups.path);
   const uniqueMediaPaths = [...new Set(mediaPaths)];
 
-  assert.equal(mediaPaths.length, 35);
-  assert.equal(uniqueMediaPaths.length, 35);
+  assert.equal(mediaPaths.length, 40);
+  assert.equal(uniqueMediaPaths.length, 40);
 
   for (const path of uniqueMediaPaths) {
     const url = new URL(`../public${path}`, import.meta.url);
