@@ -31,6 +31,11 @@ test("server-renders the AIGC visual designer portfolio", async () => {
     "/works/第三集-web.mp4": [540, 960],
     "/works/cut-sync-video-web.mp4": [1920, 1080],
     "/works/robot-vacuum-web.mp4": [1920, 1080],
+    "/works/toilet-fortune-episode-16-web.mp4": [540, 960],
+    "/works/toilet-fortune-episode-17-web.mp4": [540, 960],
+    "/works/toilet-fortune-episode-18-web.mp4": [540, 960],
+    "/works/toilet-fortune-episode-30-web.mp4": [540, 960],
+    "/works/toilet-fortune-episode-35-web.mp4": [540, 960],
   };
 
   assert.match(html, /<title>刘洋 \| AIGC 视觉设计师作品集<\/title>/);
@@ -57,6 +62,8 @@ test("server-renders the AIGC visual designer portfolio", async () => {
   );
   assert.match(html, /精选作品/);
   assert.match(html, /完整作品库/);
+  assert.match(html, /我靠爸爸的臭马桶，发家致富了》第16集/);
+  assert.match(html, /我靠爸爸的臭马桶，发家致富了》第35集/);
   assert.match(html, /森林守护者公益 IP 形象设计/);
   assert.match(html, /查看简历/);
   assert.doesNotMatch(html, /切换明暗模式|codex-preview|Your site is taking shape/);
